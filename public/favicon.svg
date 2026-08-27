@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#1d3186" />
+  <!-- The mark's b: a stem carrying a counter-bowl, as in the logotype. -->
+  <path
+    d="M9.4 5.2h4.7v9.4a6.9 6.9 0 1 1-4.7 6.5Zm4.7 15.9a2.85 2.85 0 1 0 2.85-2.85 2.85 2.85 0 0 0-2.85 2.85Z"
+    fill="#ffffff"
+  />
+</svg>

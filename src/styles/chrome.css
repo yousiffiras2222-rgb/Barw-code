@@ -1,0 +1,560 @@
+/* ==========================================================================
+   Chrome — masthead, navigation, footer
+   ========================================================================== */
+
+/* ---- Utility strip ------------------------------------------------------ */
+
+.utility {
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.utility__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: 2.25rem;
+}
+
+.utility__group {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.utility__item {
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: 0.45rem 0;
+}
+
+.utility__group > .utility__item + .utility__item { margin-left: 0.75rem; }
+.utility__group > .utility__item + .utility__item::before {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 0.7em;
+  background: var(--rule-2);
+  margin-right: 0.75rem;
+  vertical-align: -0.02em;
+}
+
+a.utility__item { color: var(--ink-2); }
+a.utility__item:hover { color: var(--accent); text-decoration: none; }
+
+@media (max-width: 900px) {
+  .utility { display: none; }
+}
+
+/* ---- Masthead ----------------------------------------------------------- */
+
+.masthead {
+  background: var(--paper);
+  padding-block: var(--s-6);
+  border-bottom: 2px solid var(--accent);
+}
+
+.masthead__inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-8);
+}
+
+/* ---- Wordmark ----------------------------------------------------------
+   The journal's mark, used at its own proportions. The strapline beneath is
+   set in mono so it reads as catalogue data, not as part of the logotype. */
+
+.wordmark {
+  display: inline-block;
+  color: var(--ink);
+  text-decoration: none;
+}
+.wordmark:hover { text-decoration: none; }
+
+.wordmark__img {
+  display: block;
+  width: clamp(11rem, 9rem + 5vw, 14rem);
+  height: auto;
+  transition: opacity var(--dur) var(--ease);
+}
+.wordmark:hover .wordmark__img { opacity: 0.75; }
+
+.wordmark--sm .wordmark__img { width: 7.25rem; }
+
+.wordmark__sub {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--mono);
+  font-weight: var(--w-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.masthead__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  padding-bottom: 0.2rem;
+}
+
+/* Below 900px the mobile bar carries the wordmark and the controls, so the
+   full masthead is removed rather than duplicated. */
+@media (max-width: 900px) {
+  .masthead { display: none; }
+}
+
+/* ---- Header search ------------------------------------------------------ */
+
+.headsearch {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--rule-2);
+  padding-bottom: 0.3rem;
+  width: 17rem;
+  transition: border-color var(--dur) var(--ease);
+}
+.headsearch:focus-within { border-bottom-color: var(--accent); }
+
+.headsearch input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  padding: 0.15rem 0;
+}
+.headsearch input::placeholder { color: var(--ink-3); }
+
+.headsearch button {
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+  /* 16px icon in a 24px target. */
+  padding: 0.35rem;
+  margin: -0.2rem -0.35rem -0.2rem 0;
+}
+.headsearch button:hover { color: var(--accent); }
+
+/* ---- Primary navigation ------------------------------------------------- */
+
+.primary-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.primary-nav {
+  transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.primary-nav[data-stuck='true'] {
+  border-bottom-color: var(--rule-2);
+  box-shadow: 0 1px 0 rgba(29, 49, 134, 0.06), 0 8px 20px -16px rgba(23, 24, 29, 0.5);
+}
+
+/* Reading-progress hairline, only rendered on article pages */
+.primary-nav__progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 90ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .primary-nav__progress { transition: none; }
+}
+
+.primary-nav__inner {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: var(--header-h);
+}
+
+.navlist {
+  display: flex;
+  align-items: stretch;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+
+.navlist > li { display: flex; margin: 0; }
+
+.navlink,
+.navtrigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0 0.95rem;
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  font-weight: var(--w-medium);
+  letter-spacing: var(--tr-nav);
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease);
+}
+.navlist > li:first-child .navlink,
+.navlist > li:first-child .navtrigger { padding-left: 0; }
+
+/* The active rule is drawn, not switched on. */
+.navlink::after,
+.navtrigger::after {
+  content: '';
+  position: absolute;
+  left: 0.95rem;
+  right: 0.95rem;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--dur) var(--ease);
+}
+.navlist > li:first-child .navlink::after,
+.navlist > li:first-child .navtrigger::after { left: 0; }
+
+.navlink:hover,
+.navtrigger:hover { color: var(--accent); text-decoration: none; }
+.navlink:hover::after,
+.navtrigger:hover::after,
+.navtrigger[aria-expanded='true']::after { transform: scaleX(1); }
+
+.navlink[aria-current='page'],
+.navlink.is-active,
+.navtrigger.is-active { color: var(--ink); }
+.navlink[aria-current='page']::after,
+.navlink.is-active::after,
+.navtrigger.is-active::after { transform: scaleX(1); }
+
+.navtrigger__chev {
+  transition: transform var(--dur) var(--ease);
+  opacity: 0.55;
+}
+.navtrigger[aria-expanded='true'] .navtrigger__chev { transform: rotate(180deg); }
+
+/* Dropdown panel */
+.navpanel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 15rem;
+  list-style: none;
+  margin: 0;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--accent);
+  box-shadow: 0 18px 34px -22px rgba(23, 24, 29, 0.45);
+  padding: 0.4rem 0;
+  z-index: 50;
+  transform-origin: 0 0;
+  animation: panel-in 200ms var(--ease-out) both;
+}
+.navpanel li { margin: 0; }
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translate3d(0, -6px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+.navpanel__link {
+  display: block;
+  padding: 0.5rem 1rem;
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  color: var(--ink-2);
+  line-height: 1.35;
+}
+.navpanel__link:hover {
+  background: var(--paper-2);
+  color: var(--accent);
+  text-decoration: none;
+}
+.navpanel__link[aria-current='page'] { color: var(--accent); font-weight: var(--w-semi); }
+
+.nav-dd { position: relative; display: flex; }
+
+.primary-nav__cta {
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 1080px) {
+  .primary-nav__cta { display: none; }
+}
+@media (max-width: 900px) {
+  .primary-nav { display: none; }
+}
+
+/* ---- Mobile bar + drawer ------------------------------------------------ */
+
+.mobilebar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (max-width: 900px) {
+  .mobilebar { display: block; }
+}
+
+/* The wordmark is a lockup, not a line of type: at 8.5rem it stood 63.6px
+   tall inside a 48px bar, so its bounds were the bar's bounds and the brand
+   touched the rules above and below it. The mark is set at a size that suits a
+   sticky bar and the bar carries its own clearance. */
+.mobilebar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.7rem;
+  gap: var(--s-3);
+}
+
+.iconbtn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.6rem;
+  color: var(--ink);
+}
+.iconbtn:hover { color: var(--accent); }
+.iconbtn--lead { margin-right: 0; margin-left: -0.6rem; }
+
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: drawer-in 260ms var(--ease-out) both;
+}
+
+@keyframes drawer-in {
+  from { opacity: 0; transform: translate3d(0, -10px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Menu items arrive just behind the panel. */
+.drawer__body > * {
+  animation: rise 400ms var(--ease-out) both;
+}
+.drawer__body > *:nth-child(1) { animation-delay: 40ms; }
+.drawer__body > *:nth-child(2) { animation-delay: 70ms; }
+.drawer__body > *:nth-child(3) { animation-delay: 100ms; }
+.drawer__body > *:nth-child(4) { animation-delay: 130ms; }
+.drawer__body > *:nth-child(5) { animation-delay: 160ms; }
+.drawer__body > *:nth-child(6) { animation-delay: 190ms; }
+.drawer__body > *:nth-child(n + 7) { animation-delay: 220ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer, .drawer__body > * { animation: none; opacity: 1; }
+}
+
+.drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.7rem;
+  border-bottom: 2px solid var(--accent);
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 1;
+}
+
+.drawer__body { padding-bottom: var(--s-16); }
+
+.drawer__section { border-bottom: 1px solid var(--rule); }
+
+.drawer__link,
+.drawer__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.95rem 0;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: var(--w-semi);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-align: left;
+}
+.drawer__link:hover, .drawer__toggle:hover { text-decoration: none; color: var(--accent); }
+.drawer__link[aria-current='page'] { color: var(--accent); }
+
+.drawer__sub {
+  list-style: none;
+  margin: 0 0 0.9rem;
+  padding: 0 0 0 0.9rem;
+  border-left: 1px solid var(--rule-2);
+}
+.drawer__sub a {
+  display: block;
+  padding: 0.5rem 0;
+  font-family: var(--sans);
+  font-size: var(--t-ui);
+  font-weight: var(--w-medium);
+  color: var(--ink-2);
+}
+
+.drawer__foot {
+  padding-top: var(--s-6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+.drawer__foot .mono {
+  display: inline-block;
+  padding-block: 0.3rem;
+  line-height: 1.4;
+}
+
+/* ---- Footer ------------------------------------------------------------- */
+
+.submit-band {
+  border-top: 2px solid var(--accent);
+  padding-block: var(--s-12);
+  background: var(--paper);
+}
+
+.submit-band__inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-8);
+  flex-wrap: wrap;
+}
+
+.submit-band h2 {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem);
+  max-width: 20ch;
+  margin-bottom: 0.5rem;
+}
+
+.site-footer {
+  background: var(--dark);
+  color: var(--ink-inv);
+  padding-top: var(--s-16);
+}
+
+.site-footer a { color: var(--ink-inv); }
+.site-footer a:hover { color: #fff; }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: var(--s-10) var(--col-gap);
+  padding-bottom: var(--s-12);
+}
+
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .footer-grid { grid-template-columns: 1fr; gap: var(--s-8); }
+}
+
+.footer-brand__img {
+  display: block;
+  width: 10.5rem;
+  height: auto;
+  margin-bottom: var(--s-4);
+}
+
+.footer-brand__name {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-inv);
+}
+
+.footer-brand__meta {
+  margin-top: var(--s-4);
+  font-family: var(--mono);
+  font-size: var(--t-meta);
+  letter-spacing: 0.02em;
+  color: var(--ink-inv-2);
+  line-height: 1.9;
+}
+
+.footer-col h3 {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: var(--tr-micro);
+  text-transform: uppercase;
+  color: var(--ink-inv-2);
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.footer-col ul { list-style: none; margin: 0; padding: 0; }
+.footer-col li { margin-bottom: 0; }
+/* The type stays at 13.5px; the target grows to 24px under it. Padding on an
+   inline box does not push its neighbours apart, so the block is set to
+   inline-block and the leading is taken back out of the row. */
+.footer-col a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.45;
+  color: var(--ink-inv);
+  opacity: 0.86;
+}
+.footer-col a:hover { opacity: 1; text-decoration: underline; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-block: var(--s-6) var(--s-8);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.footer-bottom p,
+.footer-bottom a {
+  font-family: var(--mono);
+  font-size: var(--t-meta);
+  letter-spacing: 0.02em;
+  color: var(--ink-inv-2);
+  margin: 0;
+}
+.footer-bottom a {
+  display: inline-block;
+  padding-block: 0.32rem;
+  line-height: 1.4;
+}

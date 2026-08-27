@@ -1,0 +1,24 @@
+{
+  "name": "barw-medical-journal",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Frontend for Barw Medical Journal (ISSN 2960-1959) — an open-access, peer-reviewed medical journal.",
+  "scripts": {
+    "fonts": "node scripts/fetch-fonts.mjs",
+    "predev": "node scripts/fetch-fonts.mjs --if-missing",
+    "dev": "vite",
+    "prebuild": "node scripts/fetch-fonts.mjs --if-missing",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.8"
+  }
+}

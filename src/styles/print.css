@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Print
+   --------------------------------------------------------------------------
+   Readers print articles, and a printed page has different needs from a
+   screen: no navigation, no interface controls, black on white, and rules
+   that survive a printer that drops background colours. Link targets are
+   written out so a printed copy stays useful away from the browser.
+   ========================================================================== */
+
+@media print {
+  :root {
+    --ink: #000;
+    --ink-2: #1a1a1a;
+    --ink-3: #333;
+    --rule: #bbb;
+    --rule-2: #888;
+    --accent: #000;
+    --dur: 0ms;
+    --dur-slow: 0ms;
+    --rise: 0px;
+  }
+
+  @page {
+    margin: 18mm 16mm;
+  }
+
+  html, body {
+    background: #fff;
+    color: #000;
+    font-size: 10.5pt;
+  }
+
+  /* Interface furniture has no meaning on paper. */
+  .utility,
+  .masthead__tools,
+  .primary-nav,
+  .mobilebar,
+  .drawer,
+  .dialog-backdrop,
+  .readrail,
+  .skip-link,
+  .submit-band,
+  .site-footer,
+  .artactions,
+  .artnav,
+  .citebox__foot,
+  .tabs,
+  .crumbs,
+  .facets,
+  .filterpanel,
+  .filtertoggle,
+  .pager,
+  .results-bar,
+  .chipbar,
+  .searchfield,
+  .headsearch,
+  .disclosure,
+  .arrowlink,
+  .btn,
+  /* Screen apparatus: rails, lookups, file links and export controls have no
+     meaning on paper. Everything they carry that belongs on an offprint —
+     the licence, the DOI, the citation — is already in the metadata strip and
+     the folio. */
+  .apparatus,
+  .pagerail,
+  .citebox__export,
+  .artitem__files,
+  .contents__links,
+  .figslot__link,
+  .glance,
+  .vor__actions {
+    display: none !important;
+  }
+
+  /* Nothing is hidden pending a scroll event that will never come. */
+  .reveal,
+  .reveal.is-armed,
+  .page > * {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .container,
+  .container--narrow {
+    max-width: none;
+    padding: 0;
+  }
+
+  .article-layout,
+  .doc-layout,
+  .browse-layout,
+  .archive-layout,
+  .homebody,
+  .leadblock,
+  .artitem,
+  .contents__row {
+    display: block;
+  }
+  /* Two-column rows collapse to one on paper; the apparatus that survives
+     sits under its entry rather than beside it. */
+  .artitem__apparatus,
+  .contents__apparatus {
+    border: 0;
+    padding: 2pt 0 0;
+    text-align: left;
+  }
+
+  /* The masthead becomes a printed letterhead. */
+  .masthead {
+    display: block;
+    border-bottom: 1.5pt solid #000;
+    padding: 0 0 6pt;
+    margin-bottom: 12pt;
+  }
+  .wordmark__img { width: 38mm; }
+
+  .sheet { padding: 0; margin: 0; }
+
+  /* Give the text a printed measure rather than a screen one. */
+  .artbody,
+  .abstract,
+  .artbody p,
+  .abstract p,
+  .authors,
+  .declarations dd,
+  .references li {
+    max-width: none;
+  }
+
+  .arthead__title { font-size: 18pt; line-height: 1.2; }
+  .artbody h2 { font-size: 12pt; }
+  .artbody h3 { font-size: 10.5pt; }
+
+  /* Keep structures whole across page breaks. */
+  h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+  figure, table, .dtable, .breakout, .artnote, .citebox {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .references li, .declarations > dl > div { break-inside: avoid; }
+  tr, img { break-inside: avoid; }
+  thead { display: table-header-group; }
+
+  /* The metadata strip's dividers assume a single row; on paper it becomes a
+     plain label-and-value list. */
+  .metastrip {
+    display: grid;
+    grid-template-columns: 26mm 1fr;
+    gap: 1pt 6pt;
+    border: 0;
+    border-top: 0.5pt solid #999;
+    border-bottom: 0.5pt solid #999;
+    padding: 5pt 0;
+  }
+  .metastrip > div {
+    display: contents;
+    border: 0;
+    padding: 0;
+  }
+  .metastrip dt {
+    font-size: 7.5pt;
+    padding: 0;
+    align-self: baseline;
+  }
+  .metastrip dd { font-size: 9pt; padding: 0; }
+
+  .tblscroll { overflow: visible; }
+  .dtable { font-size: 8.5pt; }
+
+  /* Rules must not depend on background printing. */
+  .dtable thead th { border-bottom: 1pt solid #000; }
+  .dtable { border-top: 1.5pt solid #000; border-bottom: 1.5pt solid #000; }
+  .abstract { border-top: 1.5pt solid #000; border-bottom: 0.5pt solid #666; }
+  /* A figure whose image lives in the PDF prints as a ruled slot carrying its
+     number, so the caption below it still refers to something. */
+  .figslot {
+    border-top: 1pt solid #000;
+    border-bottom: 0.5pt solid #999;
+    padding: 6pt 0;
+  }
+  .vor {
+    border-top: 1pt solid #000;
+    border-bottom: 0.5pt solid #999;
+  }
+
+  /* Write out the destination of real links; leave in-page anchors alone. */
+  .artbody a[href^='http']::after,
+  .metastrip a[href^='http']::after,
+  .references a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 8pt;
+    word-break: break-all;
+  }
+  a { color: #000; text-decoration: none; }
+
+  /* The folio repeats the citation on the printed sheet, as it should. */
+  .folio {
+    border-bottom: 0.5pt solid #999;
+    font-size: 8pt;
+  }
+
+  .artnote { border-top: 1pt solid #000; }
+}

@@ -1,0 +1,1067 @@
+/* ==========================================================================
+   Article — the reading experience
+   The article sits on a white sheet laid on the paper ground. Text holds a
+   68-character measure; tables and figures break out past it to the right.
+   ========================================================================== */
+
+/* ---- The three-column frame ---------------------------------------------
+   The page used to be a rail, a text column capped at its measure, and 500px
+   of nothing. The measure is untouched — the surplus is spent instead, on the
+   apparatus a researcher arriving from a search result actually reaches for:
+   the figures, who to write to, what may be reused, what changed and when,
+   who has cited it.
+
+     ≥1200px  rail | text | apparatus     three columns, both rails sticky
+     1080px+  rail | text                 apparatus falls under the article
+     <1080px  text                        both rails fall under the article
+
+   The text column keeps ~664px at the container cap against a 576px measure,
+   so a table or a figure still breaks out past the text as it always did.
+   -------------------------------------------------------------------------- */
+
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+}
+
+@media (min-width: 1081px) {
+  .article-layout {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    column-gap: var(--rail-gap);
+  }
+}
+
+@media (min-width: 1200px) {
+  .article-layout {
+    grid-template-columns: var(--rail) minmax(0, 1fr) var(--rail-apparatus);
+  }
+}
+
+.article-main { min-width: 0; }
+
+.article-foot {
+  margin-top: var(--s-16);
+  display: grid;
+  gap: var(--s-12);
+}
+
+.article-foot__issue {
+  display: flex;
+  gap: var(--s-6);
+  align-items: flex-start;
+}
+.article-foot__cover { flex: 0 0 6.5rem; }
+.article-foot__vol {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: var(--w-semi);
+  letter-spacing: -0.018em;
+  margin-bottom: 0.15rem;
+}
+
+/* ---- Sticky reading rail ------------------------------------------------ */
+
+.readrail {
+  position: sticky;
+  top: calc(var(--header-h) + var(--s-6));
+  padding-top: var(--s-10);
+}
+@media (max-width: 1080px) { .readrail { display: none; } }
+
+.readrail__title {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule-ink);
+  margin-bottom: 0.35rem;
+}
+
+.readrail__list { list-style: none; margin: 0 0 var(--s-8); padding: 0; }
+.readrail__list li { margin: 0; }
+.readrail__list a {
+  display: block;
+  padding: 0.38rem 0 0.38rem 0.7rem;
+  margin-left: -0.7rem;
+  border-left: 2px solid transparent;
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.35;
+  color: var(--ink-3);
+}
+.readrail__list a:hover { color: var(--accent); text-decoration: none; }
+.readrail__list a.is-current {
+  color: var(--ink);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+
+.readrail__actions { display: grid; margin-bottom: var(--s-8); }
+.readrail__actions a {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  color: var(--ink-2);
+}
+.readrail__actions a:hover { color: var(--accent); text-decoration: none; }
+
+/* ---- Article apparatus (right rail) -------------------------------------
+   Above 1200px this is the third column, sticky alongside the reading column.
+   Below it the same markup becomes a section under the article, ruled off from
+   it, two panels wide where there is room for two. Nothing is duplicated and
+   nothing is hidden: the apparatus is present at every width, and only its
+   position changes.
+   -------------------------------------------------------------------------- */
+
+.apparatus {
+  border-top: 2px solid var(--rule-ink);
+  margin-top: var(--s-16);
+  padding-top: var(--s-5);
+}
+
+.apparatus__head {
+  font-family: var(--sans);
+  font-size: var(--t-ui);
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: var(--s-6);
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+@media (min-width: 1200px) {
+  .apparatus {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+    grid-column: 3;
+    grid-row: 1;
+    border-top: 0;
+    margin-top: 0;
+    padding-top: var(--s-10);
+    /* A rail can be taller than the viewport; it scrolls on its own rather
+       than stranding whatever is at the bottom of it. */
+    max-height: calc(100vh - var(--header-h) - var(--s-10));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .apparatus__head {
+    font-size: var(--t-micro);
+    letter-spacing: 0.12em;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule-ink);
+    margin-bottom: var(--s-5);
+  }
+}
+
+/* Between 1081 and 1199 the layout is two columns and the apparatus is the
+   third item, so it must be placed explicitly or auto-placement drops it into
+   the 14rem navigation rail. It goes under the article, on the article's own
+   column edge. */
+@media (min-width: 1081px) and (max-width: 1199px) {
+  .apparatus { grid-column: 2; }
+}
+
+/* Under the article, panels sit side by side rather than in one long stack. */
+@media (min-width: 700px) and (max-width: 1199px) {
+  .apparatus {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-10);
+    align-items: start;
+  }
+  .apparatus__head { grid-column: 1 / -1; }
+}
+
+.panel { margin-bottom: var(--s-8); }
+.panel:last-child { margin-bottom: 0; }
+
+.panel__head {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--rule-2);
+  margin-bottom: var(--s-3);
+}
+
+.panel__note {
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.5;
+  color: var(--ink-3);
+  margin-bottom: 0;
+}
+.panel__note + .panel__note { margin-top: 0.5rem; }
+
+.panel__name {
+  font-family: var(--sans);
+  font-size: var(--t-ui);
+  font-weight: var(--w-semi);
+  line-height: 1.4;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+
+.panel__aff {
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.45;
+  color: var(--ink-2);
+  margin-bottom: 0.2rem;
+}
+
+.panel__mail {
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  word-break: break-word;
+  margin-bottom: 0;
+}
+
+.panel__people { list-style: none; margin: 0 0 var(--s-3); padding: 0; }
+.panel__people li { margin: 0 0 var(--s-4); }
+.panel__people li:last-child { margin-bottom: 0; }
+
+.panel__links { list-style: none; margin: var(--s-3) 0 0; padding: 0; }
+.panel__links li { margin: 0; border-top: 1px solid var(--rule); }
+.panel__links a {
+  display: block;
+  padding: 0.45rem 0;
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.panel__links a:hover { color: var(--accent); text-decoration: none; }
+
+/* Figures and tables index */
+.panel__exhibits { list-style: none; margin: 0; padding: 0; }
+.panel__exhibits li { margin: 0; border-top: 1px solid var(--rule); }
+.panel__exhibits li:first-child { border-top: 0; }
+.panel__exhibits a {
+  display: block;
+  padding: 0.5rem 0;
+  color: var(--ink-2);
+}
+.panel__exhibits a:hover { text-decoration: none; }
+.panel__exhibits a:hover .panel__excap { color: var(--accent); }
+.panel__exlabel {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 0.15rem;
+}
+/* A figure caption is a full sentence; the index shows its opening. */
+.panel__excap {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* Version and history */
+.panel__dl { margin: 0 0 var(--s-3); }
+.panel__dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 var(--s-3);
+  padding: 0.42rem 0;
+  border-top: 1px solid var(--rule);
+}
+.panel__dl > div:first-child { border-top: 0; }
+.panel__dl dt {
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  color: var(--ink-2);
+}
+.panel__dl dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  text-align: right;
+}
+
+/* Licence terms */
+.panel__terms {
+  list-style: none;
+  margin: var(--s-3) 0;
+  padding: 0;
+}
+.panel__terms li {
+  position: relative;
+  padding-left: 0.95rem;
+  margin-bottom: 0.4rem;
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.panel__terms li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.4rem;
+  height: 1px;
+  background: var(--rule-2);
+}
+
+/* Metrics, when a backend supplies them */
+.panel__figures { display: flex; gap: var(--s-6); margin: 0; }
+.panel__figures dt {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 620;
+  letter-spacing: var(--tr-micro);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 0.2rem;
+}
+.panel__figure,
+.panel__figures dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: var(--w-semi);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* ---- The sheet ---------------------------------------------------------- */
+
+.sheet {
+  background: var(--sheet);
+  padding: 0 0 var(--s-16);
+  margin-top: var(--s-2);
+}
+
+@media (max-width: 780px) {
+  .sheet { padding-bottom: var(--s-12); }
+}
+
+/* ---- Running head (folio line) ------------------------------------------ */
+
+.folio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ---- Article header ----------------------------------------------------- */
+
+.arthead { padding-top: var(--s-8); }
+
+.arthead__type {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+}
+.arthead__type--flag { color: var(--flag); }
+
+.arthead__title {
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.7rem);
+  line-height: 1.14;
+  letter-spacing: -0.023em;
+  font-variation-settings: 'opsz' 44;
+  max-width: 20em;
+  margin-bottom: var(--s-5);
+}
+
+.authors {
+  max-width: 76ch;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: var(--s-4);
+}
+.authors__name { white-space: nowrap; }
+.authors sup {
+  font-size: 0.66em;
+  color: var(--ink-3);
+  padding-left: 0.08em;
+  font-feature-settings: 'sups' 0;
+  vertical-align: super;
+  line-height: 0;
+}
+.authors__corr {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.affiliations {
+  margin: 0 0 var(--s-6);
+  padding: 0;
+  list-style: none;
+  counter-reset: aff;
+  max-width: 62ch;
+}
+.affiliations li {
+  display: flex;
+  gap: 0.5rem;
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin-bottom: 0.3rem;
+}
+.affiliations__n {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+  padding-top: 0.15rem;
+}
+
+.disclosure {
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule-2);
+  padding-block: 0.2rem;
+  margin-bottom: var(--s-6);
+}
+.disclosure:hover { border-bottom-color: var(--accent); }
+
+/* Metadata strip */
+.metastrip {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: var(--s-6);
+}
+.metastrip > div {
+  padding: 0.75rem 1.25rem 0.75rem 0;
+  margin-right: 1.25rem;
+  border-right: 1px solid var(--rule);
+}
+.metastrip > div:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.metastrip dt {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: var(--w-label);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 0.22rem;
+}
+.metastrip dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--t-meta);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+/* The DOI and licence links sat at 16px tall. The target grows under them
+   without the strip's rhythm changing: the padding is taken back out of the
+   cell it sits in. */
+.metastrip dd a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  margin-block: -0.25rem;
+  line-height: 1.4;
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .metastrip > div {
+    border-right: 0;
+    padding: 0.5rem 0;
+    margin-right: 0;
+    width: 100%;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .metastrip > div:first-child { border-top: 0; }
+  .metastrip dt { margin-bottom: 0; }
+}
+
+.artactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: var(--s-10);
+}
+
+/* ---- Structured abstract ------------------------------------------------ */
+
+.abstract {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule-2);
+  padding: var(--s-5) 0 var(--s-6);
+  margin-bottom: var(--s-12);
+  max-width: var(--measure);
+}
+
+.abstract__label {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: var(--s-4);
+}
+
+.abstract p {
+  font-size: var(--t-body-lg);
+  line-height: 1.6;
+  color: var(--ink);
+  margin-bottom: 0.85em;
+}
+.abstract p:last-child { margin-bottom: 0; }
+
+/* Run-in heading — how print medical journals set structured abstracts */
+.abstract__runin {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-right: 0.55rem;
+}
+
+.keywords {
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+.keywords strong {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-right: 0.5rem;
+}
+
+/* ---- Body --------------------------------------------------------------- */
+
+.artbody { font-size: 1.0938rem; line-height: var(--lh-read); color: var(--ink); }
+
+/* The same specificity architecture as `.prose`: element defaults inside the
+   body are written at (0,0,x) so that a component rendered into the body — a
+   breakout figure, a table, a pulled note — governs its own box instead of
+   depending on which rule happens to be declared later in this file. */
+:where(.artbody) > * { max-width: var(--measure); }
+
+:where(.artbody) h2 {
+  font-family: var(--sans);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  border-top: 1px solid var(--rule);
+  padding-top: var(--s-6);
+  margin: var(--s-10) 0 var(--s-4);
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+:where(.artbody) > h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+
+:where(.artbody) h3 {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin: var(--s-6) 0 var(--s-2);
+}
+
+:where(.artbody) p { margin-bottom: 1.05em; }
+
+:where(.artbody) ul,
+:where(.artbody) ol { margin-bottom: 1.2em; padding-left: 1.4em; }
+:where(.artbody) li { margin-bottom: 0.45em; }
+
+/* Reference call-outs in running text */
+.ref-call {
+  font-family: var(--sans);
+  font-size: 0.78em;
+  font-weight: 600;
+  color: var(--accent);
+  vertical-align: super;
+  line-height: 0;
+  padding-left: 0.06em;
+}
+.ref-call:hover { text-decoration: none; }
+
+/* ---- Tables and figures break out of the measure ------------------------ */
+
+.breakout {
+  max-width: 100%;
+  margin: var(--s-10) 0;
+}
+
+.tblcap,
+.figcap {
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin-bottom: 0.6rem;
+  max-width: 68ch;
+}
+.tblcap strong,
+.figcap strong {
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.tblscroll {
+  overflow-x: auto;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+.tblscroll .dtable { min-width: 44rem; }
+
+.dtable {
+  width: 100%;
+  min-width: 34rem;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  line-height: 1.42;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.dtable th,
+.dtable td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 0.85rem 0.55rem 0;
+}
+.dtable th:last-child, .dtable td:last-child { padding-right: 0; }
+
+.dtable thead th {
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding-top: 0.7rem;
+  padding-bottom: 0.6rem;
+  white-space: nowrap;
+}
+
+.dtable tbody tr + tr td { border-top: 1px solid var(--rule); }
+.dtable tbody td { color: var(--ink-2); }
+.dtable tbody th {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.dtable tbody tr + tr th { border-top: 1px solid var(--rule); }
+
+.tblnote {
+  max-width: 78ch;
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.5;
+  color: var(--ink-3);
+  margin-top: 0.55rem;
+}
+
+/* ---- Figure whose image is in the PDF -----------------------------------
+   The old treatment was a wide grey box with a line of grey type floating in
+   the middle of it, held to a 16:6 box — which is what a browser draws when an
+   <img> fails, so the reader's first reading was that the page was broken. A
+   slot is not an image and is no longer shaped like one: rules top and bottom
+   as the rest of the article uses, the figure's own number set in the article
+   voice, a plain sentence about where the image is, and a link to it.
+   -------------------------------------------------------------------------- */
+
+.figslot {
+  border-top: 2px solid var(--rule-ink);
+  border-bottom: 1px solid var(--rule-2);
+  background: var(--paper);
+  padding: var(--s-5) 0 var(--s-5);
+}
+
+.figslot__label {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+.figslot__note {
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.5;
+  color: var(--ink-3);
+  max-width: 46ch;
+  margin-bottom: 0.7rem;
+}
+
+.figslot__link {
+  display: inline-block;
+  padding-block: 0.3rem;
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule-2);
+}
+.figslot__link:hover { border-bottom-color: var(--accent); text-decoration: none; }
+
+/* ---- Pull note (used for corrections, editorial notes) ------------------ */
+
+.artnote {
+  border-top: 2px solid var(--flag);
+  border-bottom: 1px solid var(--rule-2);
+  padding: var(--s-4) 0 var(--s-5);
+  margin: var(--s-8) 0;
+  max-width: var(--measure-wide);
+}
+.artnote__label {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--flag);
+  margin-bottom: 0.5rem;
+}
+.artnote p { font-size: 0.9688rem; line-height: 1.6; color: var(--ink-2); margin-bottom: 0.6em; }
+
+/* ---- Declarations ------------------------------------------------------- */
+
+.declarations {
+  margin-top: var(--s-12);
+  border-top: 2px solid var(--rule-ink);
+  padding-top: var(--s-6);
+  max-width: var(--measure-wide);
+}
+
+.declarations h2 {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--s-4);
+  max-width: none;
+}
+
+.declarations dl { margin: 0; }
+.declarations > dl > div {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 0 var(--s-5);
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--rule);
+}
+.declarations > dl > div:first-child { border-top: 0; }
+.declarations dt {
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  font-weight: 600;
+  color: var(--ink);
+}
+.declarations dd {
+  max-width: 66ch;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+@media (max-width: 640px) {
+  .declarations > dl > div { grid-template-columns: 1fr; gap: 0.25rem; }
+}
+
+/* ---- References --------------------------------------------------------- */
+
+.references {
+  margin-top: var(--s-12);
+  border-top: 2px solid var(--rule-ink);
+  padding-top: var(--s-6);
+  max-width: var(--measure-wide);
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+.references h2 {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--s-5);
+  max-width: none;
+}
+
+.reflist { list-style: none; margin: 0; padding: 0; counter-reset: ref; }
+.reflist li {
+  display: grid;
+  grid-template-columns: 2.1rem 1fr;
+  gap: 0 0.5rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 0;
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+.reflist li:first-child { border-top: 0; }
+.reflist li::before {
+  counter-increment: ref;
+  content: counter(ref) '.';
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+  padding-top: 0.22rem;
+  font-variant-numeric: tabular-nums;
+}
+.reflist li:target { background: var(--accent-tint); }
+
+/* ---- Cite block --------------------------------------------------------- */
+
+.citebox {
+  margin-top: var(--s-12);
+  border: 1px solid var(--rule-2);
+  max-width: var(--measure-wide);
+}
+.citebox__title {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: var(--s-4) var(--s-5) 0;
+}
+
+.citebox__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: 0 var(--s-5);
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule-2);
+}
+.citebox__body { padding: var(--s-5); }
+.citebox__text {
+  max-width: 74ch;
+  font-family: var(--mono);
+  font-size: var(--t-meta);
+  line-height: 1.65;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+.citebox__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 var(--s-5) var(--s-5);
+}
+
+/* Export to a reference manager — the three formats between them cover every
+   tool a researcher is likely to have open. */
+.citebox__export {
+  border-top: 1px solid var(--rule);
+  padding: var(--s-5);
+  background: var(--paper-2);
+}
+
+.citebox__exportlabel {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 620;
+  letter-spacing: var(--tr-micro);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: var(--s-3);
+}
+
+.citebox__exportbtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.citebox__exportbtns .btn { background: var(--paper); }
+
+.citebox__exportnote {
+  margin: var(--s-3) 0 0;
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.copied {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  align-self: center;
+  margin-right: 0.75rem;
+}
+
+/* ---- Prev / next -------------------------------------------------------- */
+
+.artnav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-8);
+  border-top: 2px solid var(--rule-ink);
+  margin-top: var(--s-16);
+  padding-top: var(--s-6);
+}
+@media (max-width: 640px) { .artnav { grid-template-columns: 1fr; gap: var(--s-6); } }
+
+.artnav__dir {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 0.45rem;
+}
+.artnav__title {
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.014em;
+  color: var(--ink);
+}
+.artnav a:hover .artnav__title { color: var(--accent); }
+.artnav__next { text-align: right; }
+@media (max-width: 640px) { .artnav__next { text-align: left; } }
+
+/* ---- The version of record ----------------------------------------------
+   Fourteen of the twenty records carry no JATS body yet. That is a migration
+   state, not a failure, and it is set as a statement rather than as an
+   apology: an ink rule, a serif heading in the article's own voice, the two
+   files as the primary action, and a short table saying what the reader
+   already has in front of them. The old panel led with a small grey
+   "FULL TEXT" label above two equal outline buttons, which read as a stub.
+   -------------------------------------------------------------------------- */
+
+.vor {
+  border-top: 2px solid var(--rule-ink);
+  border-bottom: 1px solid var(--rule);
+  padding: var(--s-6) 0 var(--s-8);
+  margin-top: var(--s-10);
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+.vor__head {
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+  font-weight: var(--w-semi);
+  letter-spacing: -0.018em;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-bottom: var(--s-4);
+  max-width: 24ch;
+}
+
+.vor__lede {
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+  max-width: var(--measure);
+  margin-bottom: var(--s-6);
+}
+
+.vor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: var(--s-8);
+}
+
+.vor__facts { margin: 0; border-top: 1px solid var(--rule); }
+.vor__facts > div {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0 var(--s-5);
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.vor__facts dt {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 620;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-top: 0.15rem;
+}
+.vor__facts dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--t-meta);
+  line-height: 1.5;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+@media (max-width: 560px) {
+  .vor__facts > div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+}

@@ -1,0 +1,712 @@
+/* ==========================================================================
+   Page layouts
+   ========================================================================== */
+
+/* ---- Home: cover block -------------------------------------------------- */
+
+.leadblock {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 0 var(--s-12);
+  padding-block: var(--s-12) var(--s-16);
+}
+
+@media (max-width: 940px) {
+  .leadblock { grid-template-columns: minmax(0, 1fr); gap: var(--s-10); padding-block: var(--s-8) var(--s-12); }
+}
+
+.lead__kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.9rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--rule-ink);
+  margin-bottom: var(--s-6);
+}
+
+.lead__title {
+  font-size: var(--t-display);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-variation-settings: 'opsz' 52;
+  max-width: 17em;
+  margin-bottom: var(--s-4);
+}
+.lead__title a { color: var(--ink); }
+.lead__title a:hover { color: var(--accent); text-decoration: none; }
+
+.lead__authors {
+  font-family: var(--sans);
+  font-size: var(--t-ui);
+  color: var(--ink-2);
+  margin-bottom: var(--s-4);
+  max-width: 56ch;
+}
+
+.lead__dek {
+  font-size: var(--t-lede);
+  line-height: 1.48;
+  color: var(--ink-2);
+  max-width: 42ch;
+  margin-bottom: var(--s-6);
+}
+
+/* The article's type used to sit as a third stacked label above the headline.
+   It belongs here, with the date and the citation, which is where every other
+   list on the site puts it. */
+.lead__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  align-items: baseline;
+  margin-top: var(--s-6);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--rule);
+}
+
+/* Current-issue panel: separated by a rule, not a card */
+.issuepanel {
+  border-left: 1px solid var(--rule);
+  padding-left: var(--s-12);
+}
+@media (max-width: 940px) {
+  .issuepanel { border-left: 0; border-top: 2px solid var(--rule-ink); padding-left: 0; padding-top: var(--s-8); }
+}
+
+.issuepanel__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+  gap: var(--s-6);
+  align-items: start;
+}
+@media (max-width: 940px) {
+  .issuepanel__grid { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: var(--s-8); }
+}
+@media (max-width: 460px) {
+  .issuepanel__grid { grid-template-columns: minmax(0, 1fr); }
+  .issuepanel__cover { max-width: 11rem; }
+}
+
+.issuepanel__vol {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+
+.tally { margin: var(--s-5) 0; }
+.tally__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  color: var(--ink-2);
+}
+.tally__n {
+  font-family: var(--mono);
+  font-size: var(--t-meta);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Home: two-column body ---------------------------------------------- */
+
+.homebody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+  gap: var(--s-16);
+  padding-block: var(--s-12);
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 940px) {
+  .homebody { grid-template-columns: minmax(0, 1fr); gap: var(--s-12); }
+}
+
+/* ---- Home: early view band ---------------------------------------------- */
+
+.band {
+  border-top: 2px solid var(--rule-ink);
+  padding-block: var(--s-10) var(--s-12);
+}
+
+.band__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--s-8);
+}
+@media (max-width: 860px) { .band__grid { grid-template-columns: 1fr; gap: 0; } }
+
+.band__item { border-top: 1px solid var(--rule); padding-top: var(--s-5); }
+@media (max-width: 860px) {
+  .band__item { padding-block: var(--s-5); }
+}
+
+/* ---- Home: about strip -------------------------------------------------- */
+
+.aboutstrip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-16);
+  border-top: 2px solid var(--rule-ink);
+  padding-block: var(--s-12);
+}
+@media (max-width: 860px) { .aboutstrip { grid-template-columns: 1fr; gap: var(--s-10); } }
+
+.aboutstrip__copy p {
+  font-size: var(--t-body-lg);
+  line-height: 1.62;
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+
+.indexrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0;
+  margin-top: var(--s-5);
+}
+.indexrow span {
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.indexrow span + span::before {
+  content: '/';
+  margin: 0 0.6rem;
+  color: var(--rule-2);
+}
+
+/* ---- Archive: the shelf ------------------------------------------------- */
+
+.volume { padding-block: var(--s-10); border-top: 1px solid var(--rule); }
+.volume:first-of-type { border-top: 0; padding-top: var(--s-4); }
+
+.volume__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-8);
+}
+.volume__year {
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+.volume__label {
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--s-8) var(--s-6);
+}
+@media (max-width: 520px) {
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); }
+}
+
+.shelf__caption { margin-top: 0.85rem; }
+.shelf__issue {
+  font-family: var(--sans);
+  font-size: var(--t-ui);
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+.shelf__dates {
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.shelf__count {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+}
+
+/* Year jump nav */
+.archive-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+}
+@media (min-width: 901px) {
+  .archive-layout {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    column-gap: var(--rail-gap);
+  }
+}
+@media (max-width: 900px) {
+  .yearnav { display: none; }
+}
+.yearnav { position: sticky; top: calc(var(--header-h) + var(--s-6)); }
+.yearnav ul { list-style: none; margin: 0; padding: 0; }
+.yearnav li { margin: 0; }
+.yearnav a {
+  display: block;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: var(--t-meta);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.yearnav a:hover { color: var(--accent); text-decoration: none; }
+
+/* ---- Issue page --------------------------------------------------------- */
+
+.issuehead {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: var(--s-10);
+  align-items: start;
+  padding-block: var(--s-10) var(--s-10);
+  border-bottom: 2px solid var(--rule-ink);
+  margin-bottom: var(--s-10);
+}
+@media (max-width: 640px) {
+  .issuehead { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); gap: var(--s-6); }
+}
+@media (max-width: 420px) {
+  .issuehead { grid-template-columns: minmax(0, 1fr); }
+  .issuehead > a, .issuehead > div:first-child { max-width: 9rem; }
+}
+
+.issuehead h1 {
+  font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+  margin-bottom: var(--s-3);
+}
+
+/* ---- Browse ------------------------------------------------------------- */
+
+/* Same rail width as the article and prose pages, so a reader moving between
+   them keeps the same column edge. The results column then fills its width by
+   carrying two columns per row rather than by stretching the entry — see
+   `.artitem` in components.css. */
+.browse-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-8);
+  align-items: start;
+}
+@media (min-width: 901px) {
+  .browse-layout {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    column-gap: var(--rail-gap);
+  }
+}
+
+.filterpanel { position: sticky; top: calc(var(--header-h) + var(--s-6)); }
+@media (max-width: 900px) { .filterpanel { position: static; } }
+
+.filtertoggle {
+  display: none;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--rule-ink);
+  border-bottom: 1px solid var(--rule-ink);
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@media (max-width: 900px) { .filtertoggle { display: flex; } }
+
+/* ---- Prose pages (about, policies, guidelines) -------------------------- */
+
+/* A prose page is held to a 40rem measure, which left about a third of the
+   grid empty at desk widths. The surplus carries the page's own contents and
+   the facts every policy is read against — see `.pagerail` below. */
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-8);
+  align-items: start;
+}
+@media (min-width: 901px) {
+  .doc-layout {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    column-gap: var(--rail-gap);
+    row-gap: var(--s-10);
+  }
+}
+@media (min-width: 1200px) {
+  .doc-layout {
+    grid-template-columns: var(--rail) minmax(0, 1fr) var(--rail-contents);
+  }
+}
+
+.doc-main { min-width: 0; }
+
+/* The rail's first rule sits level with the foot of the page-head kicker —
+   the kicker's own line box plus its 0.85rem margin, measured from the same
+   top edge both columns start from. The comment previously claimed this
+   alignment while the rail sat 42px above it. */
+.docnav {
+  position: sticky;
+  top: calc(var(--header-h) + var(--s-6));
+  padding-top: calc(var(--s-12) + 0.35rem);
+}
+@media (max-width: 900px) { .docnav { position: static; padding-top: 0; } }
+
+.docnav__title {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule-ink);
+  margin-bottom: 0.25rem;
+}
+.docnav ul { list-style: none; margin: 0 0 var(--s-8); padding: 0; }
+.docnav li { margin: 0; border-bottom: 1px solid var(--rule); }
+.docnav a {
+  display: block;
+  padding: 0.55rem 0;
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+.docnav a:hover { color: var(--accent); text-decoration: none; }
+.docnav a[aria-current='page'] { color: var(--accent); font-weight: 600; }
+
+.prose { max-width: var(--measure-prose); font-size: var(--t-body); line-height: var(--lh-read); }
+
+/* ---- Prose element defaults, and why they are wrapped in :where() --------
+   These rules dress the raw elements a prose block emits. Written plainly as
+   `.prose ul` they carry specificity (0,1,1), which is higher than any
+   single-class component selector — so every component rendered *inside* a
+   prose block silently lost to them. `.indexlist` set `padding: 0` and was
+   overruled by `.prose ul`'s `padding-left: 1.35em`, giving the list a 23.63px
+   indent that nothing had asked for and that pushed each item's rule out of
+   line with the heading rule above it.
+
+   Fixing the one instance would have left the trap in place for the next
+   component. `:where()` contributes nothing to specificity, so these drop to
+   (0,0,1): an element default that any component class outranks, whatever
+   order the files load in. That is what an element default should have been.
+   -------------------------------------------------------------------------- */
+
+:where(.prose) > h2 {
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.004em;
+  border-top: 1px solid var(--rule);
+  padding-top: var(--s-6);
+  margin: var(--s-10) 0 var(--s-4);
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+:where(.prose) > h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+
+:where(.prose) > h3 {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin: var(--s-6) 0 var(--s-2);
+}
+
+:where(.prose) p { margin-bottom: 1.05em; color: var(--ink); }
+:where(.prose) ul,
+:where(.prose) ol { margin-bottom: 1.2em; padding-left: 1.35em; }
+:where(.prose) li { margin-bottom: 0.5em; }
+:where(.prose) li::marker { color: var(--ink-3); }
+
+/* ---- Callout ------------------------------------------------------------
+   Owns its own appearance rather than existing only as a descendant of
+   `.prose`, so it works on the editorial team page and anywhere else it is
+   needed — and so its own rules outrank the prose element defaults above.
+   -------------------------------------------------------------------------- */
+
+.callout {
+  border-left: 2px solid var(--accent);
+  padding: 0.1rem 0 0.1rem 1.15rem;
+  margin: var(--s-6) 0 var(--s-8);
+  max-width: var(--measure-prose);
+}
+.callout p { font-size: 0.9688rem; color: var(--ink-2); }
+
+.callout--action {
+  background: var(--accent-tint);
+  border-left: 0;
+  padding: var(--s-5) var(--s-6);
+}
+
+.prose .steps { list-style: none; padding-left: 0; counter-reset: step; }
+.prose .steps > li {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 0 0.5rem;
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+.prose .steps > li::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  grid-column: 1;
+  grid-row: 1;
+  font-family: var(--mono);
+  font-size: var(--t-meta);
+  color: var(--accent);
+  padding-top: 0.2rem;
+}
+/* Everything except the counter sits in the second column. */
+.prose .steps > li > * { grid-column: 2; }
+
+.prose .steps h3 {
+  font-family: var(--sans);
+  font-size: var(--t-ui);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  margin: 0 0 0.25rem;
+}
+.prose .steps p { font-size: 0.9688rem; color: var(--ink-2); margin-bottom: 0; max-width: var(--measure); }
+
+/* ---- Prose page contents rail -------------------------------------------
+   The right-hand column of a policy, guideline or about page: the page's own
+   headings, then the four facts those pages are read against. It appears only
+   where there is room for a third column and only where the page has enough
+   headings to be worth listing; below 1200px it falls under the prose as a
+   plain block rather than being thrown away.
+   -------------------------------------------------------------------------- */
+
+.pagerail {
+  border-top: 2px solid var(--rule-ink);
+  padding-top: var(--s-5);
+}
+
+@media (min-width: 1200px) {
+  .pagerail {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+    grid-column: 3;
+    grid-row: 1;
+    border-top: 0;
+    padding-top: calc(var(--s-12) + 0.35rem);
+    max-height: calc(100vh - var(--header-h) - var(--s-10));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Between 901 and 1199 the grid is two columns and the rail is the third
+   item, so it is placed explicitly — auto-placement would drop it into the
+   14rem navigation column. It sits under the prose, on the prose's edge. */
+@media (min-width: 901px) and (max-width: 1199px) {
+  .pagerail { grid-column: 2; }
+}
+
+@media (min-width: 700px) and (max-width: 1199px) {
+  .pagerail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-10);
+    align-items: start;
+  }
+}
+
+.pagerail__title {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule-ink);
+  margin-bottom: 0.25rem;
+}
+
+/* Where the rail lays itself out in two columns, the contents and the facts
+   are those columns, so the list's trailing margin is not wanted. */
+.pagerail__toc { min-width: 0; }
+
+.pagerail__list { list-style: none; margin: 0 0 var(--s-8); padding: 0; }
+
+@media (min-width: 700px) and (max-width: 1199px) {
+  .pagerail__list { margin-bottom: 0; }
+}
+.pagerail__list li { margin: 0; border-bottom: 1px solid var(--rule); }
+.pagerail__list a {
+  display: block;
+  padding: 0.5rem 0;
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+.pagerail__list a:hover { color: var(--accent); text-decoration: none; }
+
+.pagerail__facts dl { margin: 0; }
+.pagerail__facts > dl > div {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.pagerail__facts dt {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 620;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 0.2rem;
+}
+.pagerail__facts dd {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.45;
+  color: var(--ink);
+}
+.pagerail__more { margin: var(--s-4) 0 0; }
+
+/* ---- Editorial team -----------------------------------------------------
+   The page used to set its statement at 640px, its board grid at about
+   1000px and its closing line back at 640px — three column edges in one
+   scroll. The standfirst is now a two-part block occupying the full content
+   column, so one edge holds from the page head to the foot.
+   -------------------------------------------------------------------------- */
+
+.teamlead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--s-10);
+  align-items: start;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: var(--s-10);
+  margin-bottom: var(--s-12);
+}
+@media (max-width: 780px) {
+  .teamlead { grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+}
+
+.teamlead__copy p {
+  font-size: var(--t-body-lg);
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin-bottom: 1em;
+}
+.teamlead__copy p:last-child { margin-bottom: 0; }
+
+.teamlead__facts { margin: 0; }
+.teamlead__facts > div {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--rule);
+}
+.teamlead__facts > div:first-child { border-top: 0; padding-top: 0; }
+.teamlead__facts dt {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 620;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 0.25rem;
+}
+.teamlead__facts dd {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ---- Contact ------------------------------------------------------------ */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--s-8) var(--s-10);
+}
+.contact-block h2 {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule-ink);
+  margin-bottom: 0.75rem;
+}
+.contact-block p {
+  font-family: var(--sans);
+  font-size: var(--t-ui);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* ---- 404 ---------------------------------------------------------------- */
+
+.notfound {
+  padding-block: var(--s-24);
+  max-width: 46ch;
+}
+.notfound h1 {
+  font-size: var(--t-title);
+  margin-bottom: var(--s-4);
+}
+.notfound p { color: var(--ink-2); margin-bottom: var(--s-6); max-width: 46ch; }
+
+/* ---- Mobile filter panel ------------------------------------------------ */
+
+@media (max-width: 900px) {
+  .filterpanel-wrap {
+    display: none;
+    padding-top: var(--s-6);
+  }
+  .filterpanel-wrap.is-open { display: block; }
+}
+
+/* ---- Page-level search field -------------------------------------------- */
+
+.searchfield--page {
+  max-width: 44rem;
+  margin-bottom: var(--s-8);
+  padding: 0.55rem 0.75rem;
+}
+.searchfield--page input { font-size: 1rem; }
+
+/* ---- 404 ---------------------------------------------------------------- */
+
+.notfound__actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: var(--s-8);
+}

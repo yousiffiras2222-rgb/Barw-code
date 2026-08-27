@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Barw Medical Journal — design tokens
+   --------------------------------------------------------------------------
+   White ground throughout, hairline rules instead of cards, and one identity
+   blue taken from the journal's mark (#1D3186). Ink is neutral-cool so it sits
+   with the blue rather than against it. Nothing here is decorative.
+   ========================================================================== */
+
+:root {
+  /* ---- Surfaces ------------------------------------------------------- */
+  --paper: #ffffff;          /* site ground */
+  --paper-2: #f4f6fa;        /* wells, inactive tabs — a breath of the blue */
+  --paper-3: #e9edf5;
+  --sheet: #ffffff;          /* reading surface */
+
+  /* ---- Ink ------------------------------------------------------------ */
+  --ink: #17181d;            /* primary text */
+  --ink-2: #414550;          /* secondary text */
+  --ink-3: #5f646f;          /* metadata, captions (6.4:1 on white) */
+  --ink-inv: #ffffff;        /* text on the blue and dark grounds */
+  --ink-inv-2: #b9c0dd;
+
+  /* ---- Rules ---------------------------------------------------------- */
+  --rule: #e2e5ec;           /* hairline */
+  --rule-2: #c6cbd6;         /* emphatic hairline */
+  --rule-ink: #17181d;       /* structural rule */
+
+  /* ---- Accent — the identity blue -------------------------------------- */
+  --accent: #1d3186;         /* the mark's blue: links, active states, covers */
+  --accent-2: #14205c;       /* pressed / hover */
+  --accent-3: #2c44ad;       /* lifted, for hover on dark grounds */
+  --accent-tint: #eaeef9;    /* selection, active facet */
+  --accent-tint-2: #dae1f4;
+  --flag: #9a4b0f;           /* used only for Early View + corrections */
+
+  /* ---- Cover grounds ---------------------------------------------------
+     A value ladder cut from the identity blue, plus the mark's charcoal for
+     the first volume. The newest issue is the brightest; the run recedes. */
+  --cover-brand: #1d3186;
+  --cover-navy: #16255f;
+  --cover-deep: #0a0f27;
+  --cover-char: #2f3033;
+
+  --dark: #0d1533;           /* footer ground — the deepest step of the ladder */
+
+  /* ---- Type families --------------------------------------------------- */
+  --serif: 'Source Serif 4', 'Source Serif Pro', Charter, 'Iowan Old Style',
+    'Times New Roman', serif;
+  --sans: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --mono: 'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* ---- Type scale ------------------------------------------------------ */
+  --t-display: clamp(2.05rem, 1.15rem + 3.1vw, 3.15rem);
+  --t-title: clamp(1.65rem, 1.15rem + 1.9vw, 2.4rem);
+  --t-lede: clamp(1.25rem, 1.08rem + 0.6vw, 1.5rem);
+  --t-h2: 1.25rem;
+  --t-h3: 0.9688rem;
+  --t-body: 1.0938rem;
+  --t-body-lg: 1.1563rem;
+  --t-ui: 0.9063rem;
+  --t-meta: 0.8438rem;
+  --t-micro: 0.7188rem;
+
+  /* ---- Weights ----------------------------------------------------------
+     Source Serif 4 and Archivo are variable, so these are set a little above
+     the usual defaults: at these sizes on white, 400 reads thin. */
+  --w-body: 430;
+  --w-medium: 500;
+  --w-semi: 600;
+  --w-bold: 680;
+  --w-label: 620;            /* small caps-ish labels and nav */
+  --w-mono: 500;
+
+  --lh-tight: 1.14;
+  --lh-title: 1.22;
+  --lh-body: 1.62;
+  --lh-read: 1.72;
+
+  --tr-micro: 0.1em;         /* mono/label tracking */
+  --tr-nav: 0.055em;
+  --tr-title: -0.017em;
+
+  /* ---- Measure --------------------------------------------------------- */
+  --measure: 36rem;          /* ~68 characters at reading size */
+  --measure-wide: 52rem;     /* tables and figures break out to this */
+  --measure-prose: 40rem;    /* policy / guideline pages */
+
+  /* ---- Space ----------------------------------------------------------- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-10: 2.5rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+  --s-20: 5rem;
+  --s-24: 6rem;
+
+  /* ---- Layout ---------------------------------------------------------- */
+  --container: 1280px;
+  --container-narrow: 940px;
+  --gutter: 1.5rem;
+  --col-gap: 1.5rem;
+
+  /* ---- Rails ------------------------------------------------------------
+     Every inner page is built on the same three-column frame: a navigation
+     rail, a column held to the reading measure, and a rail of apparatus. One
+     set of widths for all of them, so the article, browse, archive and policy
+     pages share a column edge instead of each inventing its own.
+
+       1232px of content at the container's cap
+       = 224 (rail) + 40 + 664 (text) + 40 (gap) + 264 (apparatus)
+
+     The text column keeps 664px against a 576px measure, so a table or a
+     figure still has room to break out past the text without the apparatus
+     ever pushing into it. */
+  --rail: 14rem;             /* left: contents, filters, volumes, doc nav */
+  --rail-apparatus: 16.5rem; /* right: article apparatus */
+  --rail-contents: 13rem;    /* right: on-this-page on prose pages */
+  --rail-gap: 2.5rem;
+
+  /* Below this the apparatus rail would squeeze the measure, so it stops
+     being a column and becomes a section under the article. */
+  --bp-three-col: 1200px;
+
+  --header-h: 3.25rem;       /* height of the sticky compact bar */
+
+  /* ---- Motion -----------------------------------------------------------
+     Movement is short and always paired with opacity; nothing slides far.
+     --dur-slow is for entrances, --dur for interface feedback. */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 170ms;
+  --dur-slow: 620ms;
+  --rise: 14px;              /* distance travelled by a revealing element */
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 1.25rem;
+    --col-gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: 0ms;
+    --dur-slow: 0ms;
+    --rise: 0px;
+  }
+}
